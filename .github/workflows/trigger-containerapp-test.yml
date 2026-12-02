@@ -1,0 +1,21 @@
+name: Trigger Container Apps deployment - Test
+
+on:
+  push:
+    branches:
+      - feature/container-apps
+
+jobs:
+  trigger_backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger backend Container Apps deployment
+        env:
+          GH_TOKEN: ${{ secrets.BACKEND_TRIGGER_TOKEN }}
+        run: |
+          curl --fail-with-body -L -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/Anne-Lii/visingsobiodlarna_api/actions/workflows/deploy-containerapp.yml/dispatches \
+            -d "{\"ref\":\"feature/container-apps\",\"inputs\":{\"frontend_sha\":\"${GITHUB_SHA}\"}}"

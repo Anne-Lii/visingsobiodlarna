@@ -18,4 +18,4 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
             https://api.github.com/repos/Anne-Lii/visingsobiodlarna_api/actions/workflows/deploy-containerapp.yml/dispatches \
-            -d "{\"ref\":\"feature/main\",\"inputs\":{\"frontend_sha\":\"${GITHUB_SHA}\"}}"
+            -d "{\"ref\":\"main\",\"inputs\":{\"frontend_sha\":\"${GITHUB_SHA}\"}}"

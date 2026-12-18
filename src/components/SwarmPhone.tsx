@@ -5,7 +5,7 @@ const SwarmPhone = () => {
 
     const [showSwarmPhone, setShowSwarmPhone] = useState(false);
 
-    const phoneNumber = "0723-XX XX XX";
+    const phoneNumber = "0723 27 27 77";
 
     return (
         <div className="swarm-phone">

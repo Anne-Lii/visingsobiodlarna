@@ -5,7 +5,8 @@ const SwarmPhone = () => {
 
     const [showSwarmPhone, setShowSwarmPhone] = useState(false);
 
-    const phoneNumber = "0723 27 27 77";
+    const phoneNumber1 = "0723 27 27 77";
+    const phoneNumber2 = "0723 xx xx xx";
 
     return (
         <div className="swarm-phone">
@@ -22,21 +23,40 @@ const SwarmPhone = () => {
             </button>
 
             {showSwarmPhone && (
-                <div className="phone_swarm">
-                    <p>Thomas Hansen</p>
+    <div className="phone_swarm">
 
-                    <span className="phone-desktop">
-                        {phoneNumber}
-                    </span>
+        <div className="swarm-contact">
+            <p>Thomas Hansen</p>
 
-                    <a
-                        className="phone-mobile"
-                        href={`tel:${phoneNumber.replace(/[\s-]/g, "")}`}
-                    >
-                        {phoneNumber}
-                    </a>
-                </div>
-            )}
+            <span className="phone-desktop">
+                {phoneNumber1}
+            </span>
+
+            <a
+                className="phone-mobile"
+                href={`tel:${phoneNumber1.replace(/[\s-]/g, "")}`}
+            >
+                {phoneNumber1}
+            </a>
+        </div>
+
+        <div className="swarm-contact">
+            <p>Kelle Norberg</p>
+
+            <span className="phone-desktop">
+                {phoneNumber2}
+            </span>
+
+            <a
+                className="phone-mobile"
+                href={`tel:${phoneNumber2.replace(/[\s-]/g, "")}`}
+            >
+                {phoneNumber2}
+            </a>
+        </div>
+
+    </div>
+)}
 
         </div>
     );

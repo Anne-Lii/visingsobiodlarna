@@ -1,0 +1,46 @@
+@use '../styles/variables' as *;
+
+.swarm-phone {
+    text-align: center;
+
+    .swarm-button {
+        background: none;
+        border: none;
+        color: $color-black;
+        font-family: inherit;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    .phone_swarm {
+        margin-top: 0.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: $color-black;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .phone-mobile {
+        display: none;
+        color: $color-black;
+    }
+
+    .phone-desktop {
+        display: inline;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        .phone-desktop {
+            display: none;
+        }
+
+        .phone-mobile {
+            display: inline;
+        }
+    }
+}

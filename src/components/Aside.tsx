@@ -7,6 +7,7 @@ import { useNews } from "../context/NewsContext";
 import DocumentsSection from "./DocumentSection";
 import { useUser } from "../context/UserContext";
 import CalendarWidget from "./CalendarWidget";
+import SwarmPhone from "./SwarmPhone";
 
 interface FeedItem {
   id: number;
@@ -21,6 +22,7 @@ const Aside = () => {
   const [calendarEvents, setCalendarEvents] = useState<{ startDate: string }[]>([]);
   const [combinedFeed, setCombinedFeed] = useState<FeedItem[]>([]);
   const { news } = useNews();
+ 
 
   //gör datumet klickbart för att visa aktuella händelser den dagen
   const navigate = useNavigate();
@@ -85,9 +87,7 @@ const Aside = () => {
 
   return (
     <aside className="aside">
-      <h2>Svärmtelefon! </h2>
-      <p className="phone_swarm">Thomas Hansen 0723-XX XX XX</p>
-
+      <SwarmPhone />
       <h3>Kalender</h3>
       <CalendarWidget
         events={calendarEvents}

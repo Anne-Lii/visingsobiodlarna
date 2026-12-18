@@ -1,4 +1,4 @@
-name: Trigger Container Apps deployment - Test
+name: Trigger Container Apps deployment - Production
 
 on:
   push:

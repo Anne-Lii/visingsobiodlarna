@@ -3,6 +3,7 @@ import Header from './Header';
 import Footer from './Footer';
 import Aside from './Aside';
 import './Layout.scss';
+import SwarmPhone from './SwarmPhone';
 
 const Layout = () => {
 
@@ -14,9 +15,7 @@ const Layout = () => {
             <div className="content-wrapper">
                 <main className="main-content">
                     <div className="swarm-alert-mobile">
-                        <h2>Svärmtelefon!</h2>
-                        <p>Thomas Hansen</p>
-                        <p>0723-XX XX XX</p>
+                        <SwarmPhone />
                     </div>
                     <Outlet />
                 </main>

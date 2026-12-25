@@ -38,7 +38,7 @@ const getCurrentWeek = () => {
 */
 
 
-const Mypage = () => {
+const BiodlingsPage = () => {
 
   //states
   const [apiaries, setApiaries] = useState<Apiary[]>([]);
@@ -516,4 +516,21 @@ const Mypage = () => {
   )
 }
 
-export default Mypage
+//Aktivera biodlingsfunktionerna när de är färdigtestade
+const enableBiodling = false;
+
+const Mypage = () => {
+  if (enableBiodling) {
+    return <BiodlingsPage />;
+  }
+
+  return (
+    <div className="mypage-container">
+      <h1>Mina sidor</h1>
+      <p>Välkommen till Visingsöbiodlarnas medlemssidor!</p>
+      <p>Fler medlemsfunktioner kommer framöver.</p>
+    </div>
+  );
+};
+
+export default Mypage;

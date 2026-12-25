@@ -11,7 +11,8 @@ const api = axios.create({
   baseURL,
   withCredentials: true, //cookies (JWT) skickas automatiskt med varje request
   headers: {
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "X-CSRF-Protection": "1"
   }
 });
 

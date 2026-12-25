@@ -53,8 +53,8 @@ const Register = () => {
         if (!formData.password) {
             errors.push("Lösenord måste anges.");
         } else {
-            if (formData.password.length < 6) {
-                errors.push("Lösenordet måste vara minst 6 tecken.");
+            if (formData.password.length < 10) {
+                errors.push("Lösenordet måste vara minst 10 tecken.");
             }
             if (!/\d/.test(formData.password)) {
                 errors.push("Lösenordet måste innehålla minst en siffra.");
@@ -162,7 +162,7 @@ const Register = () => {
                     <label htmlFor="password">Lösenord</label>
                     <input type="password" id="password" name="password" value={formData.password} onChange={handleChange} />
                     <p className="password-hint">
-                        Lösenord måste innehålla minst 6 tecken och minst en siffra.
+                        Lösenord måste innehålla minst 10 tecken och minst en siffra.
                     </p>
                 </div>
 

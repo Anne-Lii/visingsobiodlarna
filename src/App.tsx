@@ -11,8 +11,8 @@ import Admin from './pages/Admin';
 import NewsDetail from './pages/NewsDetail';
 import EventsToday from "./pages/EventsToday";
 import CalendarEvents from './pages/CalendarEvents';
-import ApiaryDetails from './pages/ApiaryDetails';
-import HiveDetails from './pages/HiveDetails';
+//import ApiaryDetails from './pages/ApiaryDetails';
+//import HiveDetails from './pages/HiveDetails';
 import ResetPassword from './pages/ResetPassword';
 import AllDocumentsPage from './pages/Documents';
 
@@ -37,8 +37,9 @@ function App() {
           {/* Skyddade routes */}
           <Route path="mypage"            element={<ProtectedRoute><Mypage /></ProtectedRoute>} />
           <Route path="admin"             element={<ProtectedRoute requiredRole="admin"><Admin /></ProtectedRoute>} />
+          {/* Tillfälligt inaktiverade biodlingsfunktioner
           <Route path="apiary/:id"        element={<ProtectedRoute><ApiaryDetails /></ProtectedRoute>} />
-          <Route path="hive/:id"          element={<ProtectedRoute><HiveDetails /></ProtectedRoute>} />
+          <Route path="hive/:id"          element={<ProtectedRoute><HiveDetails /></ProtectedRoute>} /> */}
 
 
         </Route>

@@ -21,6 +21,17 @@ const ResetPassword = () => {
     setMessage(null);
     setError(null);
 
+
+    if (newPassword.length < 10) {
+      setError("Lösenordet måste vara minst 10 tecken.");
+      return;
+    }
+
+    if (!/\d/.test(newPassword)) {
+        setError("Lösenordet måste innehålla minst en siffra.");
+        return;
+    }
+
     if (newPassword !== confirmPassword) {
       setError("Lösenorden matchar inte.");
       return;
@@ -63,6 +74,9 @@ const ResetPassword = () => {
             onChange={(e) => setNewPassword(e.target.value)}
             required
           />
+          <p className="password-hint">
+              Lösenord måste innehålla minst 10 tecken och minst en siffra.
+          </p>
 
           <label htmlFor="confirmPassword">Bekräfta nytt lösenord</label>
           <input

@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../services/apiService";
 import { useState } from "react";
 import '../pages/News.scss'
 import { useUser } from "../context/UserContext";
@@ -25,10 +25,7 @@ const News = () => {
   const confirmDelete = async () => {
     if (pendingDeleteId === null) return;
     try {
-      await axios.delete(
-        `${process.env.REACT_APP_API_BASE_URL}/news/${pendingDeleteId}`,
-        { withCredentials: true }
-      );
+      await api.delete(`/news/${pendingDeleteId}`);
       refreshNews();
       showToast("Nyheten borttagen!", "success");
     } catch (error) {
@@ -45,16 +42,13 @@ const News = () => {
       const existingNews = news.find(news => news.id === id);
       if (!existingNews) return;
 
-      await axios.put(
-        `${process.env.REACT_APP_API_BASE_URL}/news/${id}`,
-        {
+     await api.put(`/news/${id}`, {
           id: id,
           title: editedTitle,
           content: editedContent,
           publishDate: existingNews.publishDate
-        },
-        { withCredentials: true }
-      );
+      });
+
       refreshNews();
       setEditingId(null);
       showToast("Ändringar sparade!.", "success");
